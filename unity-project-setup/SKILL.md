@@ -4,7 +4,7 @@ description: 새 유니티 프로젝트의 Claude 초기 세팅. CLAUDE.md 생�
 disable-model-invocation: true
 ---
 
-> 최종 업데이트: 2026-10-31 (`sound` 자산 추가) · 2026-10-08 (`object-pool` 자산 추가 · UniTask·DOTween 표준 패키지 설치 안내)
+> 최종 업데이트: 2026-11-27 (자산 목록에 `scene-dirty-tracer` · DOTween 모듈 nullable 경고) · 2026-10-31 (`sound` 자산 추가) · 2026-10-08 (`object-pool` 자산 추가 · UniTask·DOTween 표준 패키지 설치 안내)
 
 # 유니티 프로젝트 초기 세팅
 
@@ -54,6 +54,9 @@ disable-model-invocation: true
 3) Player Settings > Scripting Define Symbols에 UNITASK_DOTWEEN_SUPPORT 추가
 ```
 
+- ⚠️ **DOTween 모듈은 3단계의 `-nullable:enable`과 부딪친다.** `Assets/csc.rsp`는 모든 어셈블리에 걸려
+  asmdef로 떼어도 피할 수 없어, `Assets/Plugins/Demigiant/DOTween/Modules/*.cs`에서 nullable 경고가 쏟아진다.
+  각 파일 첫 줄에 `#nullable disable`을 넣는다(DOTween을 업데이트해 덮이면 다시 넣는다).
 - 설치를 기다리지 않고 다음 단계로 넘어가도 된다 — 스킬·문서 복사는 패키지와 무관하다.
   **6. 마무리 보고에 설치 여부를 다시 적는다.**
 
@@ -92,7 +95,8 @@ disable-model-invocation: true
   Common/
   ├── service-locator/    ├── center-header/        ├── ugui-layout/
   ├── mono-extensions/    ├── hierarchy-styler/     ├── editor-shared/
-  ├── memory-meter/       ├── object-pool/          └── sound/
+  ├── memory-meter/       ├── object-pool/          ├── sound/
+  └── scene-dirty-tracer/
   ```
 
   ⚠️ **각 자산 폴더 안의 `Editor/` 하위 폴더를 평평하게 펴지 않는다.** Unity는 정확히

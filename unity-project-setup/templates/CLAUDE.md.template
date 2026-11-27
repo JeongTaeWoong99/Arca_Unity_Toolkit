@@ -31,7 +31,7 @@
 | 경로 | 담당 | 내용 |
 |------|------|------|
 | `Assets/Scripts_Client/` | 클라이언트 | 클라이언트 코드 (스크립트 루트). 1인 개발이면 `Assets/Scripts/` |
-| `Assets/Scripts_Client/Common/` | 클라이언트 | **Arca Unity Toolkit의 사본** — 게임을 모르는 범용 코드. **자산 하나 = 폴더 하나**(`service-locator/` · `mono-extensions/` · `center-header/` · `hierarchy-styler/` · `ugui-layout/` · `editor-shared/` · `memory-meter/`). 에디터 전용 파일만 각 자산 안 `Editor/`에 있다 — ⚠️ 펴면 빌드가 깨진다. 여기서 고쳤으면 `/unity-skill-sync`로 되돌린다 |
+| `Assets/Scripts_Client/Common/` | 클라이언트 | **Arca Unity Toolkit의 사본** — 게임을 모르는 범용 코드. **자산 하나 = 폴더 하나**(`service-locator/` · `mono-extensions/` · `center-header/` · `hierarchy-styler/` · `ugui-layout/` · `editor-shared/` · `memory-meter/` · `object-pool/` · `sound/` · `scene-dirty-tracer/`). 에디터 전용 파일만 각 자산 안 `Editor/`에 있다 — ⚠️ 펴면 빌드가 깨진다. 여기서 고쳤으면 `/unity-skill-sync`로 되돌린다 |
 | `tasks/` · `tasks/archive/` | 공용 | **할 일의 단일 목록** — 일감 1개 = 파일 1개, `README.md`가 현황 표. 끝나면 `archive/`로 내려간다 (`task-reader` · `task-writer`) |
 | `.claude/Agent/` | 공용 | **작업 로그** — 이미 한 일의 경위·결정·지뢰. `README.md`가 INDEX (`agent-log-writer` · `agent-log-reader`) |
 | `Assets/Scripts_Client/<기능>/Contracts/` | 클라이언트 | 그 기능이 정의한 역할 인터페이스 (계약 전용 최상위 폴더는 두지 않는다) |
