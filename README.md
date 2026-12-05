@@ -1,6 +1,6 @@
 # Arca_Unity_Toolkit
 
-> 최종 업데이트: 2026-11-02 (`unity-ai-assets` 추가) · 2026-10-11 (`ugui-layout`에 `ContentFloorLayoutElement`) · 2026-09-20 (`unity-handoff` → `unity-editor-ops` 개편 · `github-issue-writer` 반영 · `unity-cli` 추적 제외)
+> 최종 업데이트: 2026-12-05 (개수 표기 제거 · `scene-dirty-tracer` 목록 보강 · 추적 제외에 `.trash/`·`frontend-design/` · 커밋 규칙을 "요청받았을 때만"으로) · 2026-11-02 (`unity-ai-assets` 추가) · 2026-10-11 (`ugui-layout`에 `ContentFloorLayoutElement`) · 2026-09-20 (`unity-handoff` → `unity-editor-ops` 개편 · `github-issue-writer` 반영 · `unity-cli` 추적 제외)
 
 Claude Code로 **유니티 프로젝트의 표준 환경을 세팅하고 키워 나가는 개인 툴킷**.
 
@@ -23,7 +23,7 @@ Claude Code로 **유니티 프로젝트의 표준 환경을 세팅하고 키워 
 | `unity-project-setup/templates/code/` | 범용 C# 코드 | `Common/` — **자산 하나 = 폴더 하나** ([설치 규칙](unity-project-setup/templates/code/README.md)) |
 | `unity-skill-sync/` | 슬래시 스킬 | `/unity-skill-sync` — 프로젝트 ↔ 마스터 diff 후 선택 반영 |
 
-### 범용 코드 자산 9종
+### 범용 코드 자산
 
 ```
 Common/
@@ -35,6 +35,7 @@ Common/
 ├── editor-shared/      EditorGit · EditorIcons · ProjectPreferences
 ├── memory-meter/       상단 툴바 메모리 표시 + 정리
 ├── object-pool/        PrefabPool · PooledObject · UIRowList — 풀링 · 대여 토큰
+├── scene-dirty-tracer/ 저장해도 diff 0인 씬 더티(*)의 출처 추적 — 기본 꺼짐
 └── sound/              SoundManager · SoundChannel · SoundCatalog — BGM·효과음·UI 채널 · 음량 저장
 ```
 
@@ -44,7 +45,7 @@ Common/
 
 협업(클라이언트 담당) `Assets/Scripts_Client/`. 그 아래 `Common/` 구조는 두 경우가 동일하다.
 
-### 스킬 15종
+### 스킬
 
 | 그룹 | 스킬 |
 |------|------|
@@ -54,16 +55,18 @@ Common/
 
 ---
 
-## 추적하지 않는 것 — Claude Code 자동 생성물
+## 추적하지 않는 것 — 툴킷 자산이 아닌 폴더
 
 이 저장소는 `~/.claude/skills` **디렉터리 자체다.** 그래서 Claude Code가 자기 작업 폴더를
-저장소 안에 만드는 일이 생긴다. 이런 것은 **툴킷의 자산이 아니다** — 내가 만들지도, 고치지도,
+저장소 안에 만들고, 다른 곳에서 받은 개인 스킬도 여기 놓인다. 이런 것은 **툴킷의 자산이 아니다** — 내가 만들지도, 고치지도,
 프로젝트에 심지도 않는다. 지워도 Claude Code가 다시 만든다.
 
 | 경로 | 무엇 | 왜 제외 |
 |------|------|---------|
 | `synced/` | 계정에 등록된 스킬이 내려받아지는 착지점 (`docx`·`pptx`·`xlsx`·`pdf` 등 Anthropic 제공 스킬) | Anthropic 소유 · 경로에 계정 UUID · 자동 재생성 · 4MB 대부분이 OOXML 스키마 |
 | `unity-cli/` | `unity skill install claude-code`가 심는 Unity 공식 CLI 스킬 | Unity 소유 · CLI 버전에 딸림 · 같은 명령으로 언제든 재생성 |
+| `.trash/` | 스킬을 지울 때 Claude Code가 옮겨 두는 휴지통 | 지운 물건의 사본 · 타임스탬프 폴더가 쌓인다 |
+| `frontend-design/` | 개인 스킬로 받아 둔 Anthropic 배포 스킬 (`LICENSE.txt` 포함) | 남의 소유 · 유니티 툴킷과 무관 · 원본 배포처에서 다시 받는다 |
 
 **올릴 때도 받을 때도 제외한다.**
 
@@ -111,4 +114,4 @@ Common/
 - **범용 코드에 특정 프로젝트의 클래스 이름을 남기지 않는다.** 주석 예시는 `XxxManager`처럼
   자리 표시자를 쓴다 — 다른 프로젝트에서 읽을 때 존재하지 않는 이름을 가리키게 된다.
   (`MonoService`의 예시가 실제로 `SessionManager`로 굳어 있다가 그 클래스가 사라진 적이 있다)
-- **이 저장소의 커밋은 사용자가 직접 한다.** 스킬은 변경만 해 두고 커밋하지 않는다.
+- **이 저장소의 커밋은 사용자가 요청했을 때만 한다.** 요청이 없으면 변경만 해 두고 알린다.
